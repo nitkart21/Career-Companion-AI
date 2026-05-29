@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Companion | Resume Analyzer & Interview Prep</title>
+    <meta name="description" content="AI-powered resume analyzer, job recommender, and mock interview preparation tool">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">🎯</span>
+            <span class="brand-text">AI Career Companion</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home" class="nav-link active" data-section="home">Home</a>
+            <a href="#analyzer" class="nav-link" data-section="analyzer">Resume Analyzer</a>
+            <a href="#jobs" class="nav-link" data-section="jobs">Job Match</a>
+            <a href="#interview" class="nav-link" data-section="interview">Interview Prep</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="gradient-text">AI-Powered</span> Career Success
+                    </h1>
+                    <p class="hero-subtitle">
+                        Optimize your resume for ATS, find matching jobs, and ace your interviews with AI-driven preparation
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-large" onclick="navigateTo('analyzer')">
+                            <span>Analyze Resume</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+                        <button class="btn btn-secondary btn-large" onclick="navigateTo('interview')">
+                            <span>Start Interview</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">📄</div>
+                        <h3>ATS Optimization</h3>
+                        <p>Get your resume ATS-ready with keyword analysis and scoring</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💼</div>
+                        <h3>Job Matching</h3>
+                        <p>Find jobs that match your skills with AI recommendations</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎤</div>
+                        <h3>Mock Interviews</h3>
+                        <p>Practice with AI interviewer via chat or voice</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Analyzer Section -->
+        <section id="analyzer" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Resume Analyzer</h2>
+                <p class="section-subtitle">Upload your resume for ATS analysis and improvement suggestions</p>
+            </div>
+            
+            <div class="analyzer-container">
+                <!-- Upload Area -->
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">📄</div>
+                        <h3>Drop your resume here</h3>
+                        <p>or click to browse (PDF only)</p>
+                        <input type="file" id="resumeFile" accept=".pdf" hidden>
+                        <button class="btn btn-primary" onclick="document.getElementById('resumeFile').click()">
+                            Select PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job Role Selection -->
+                <div class="job-role-input">
+                    <label for="jobRole">Target Job Role (optional)</label>
+                    <input type="text" id="jobRole" placeholder="e.g., Software Engineer, Data Scientist">
+                </div>
+
+                <div class="job-desc-input">
+                    <label for="jobDesc">Job Description (optional)</label>
+                    <textarea id="jobDesc" placeholder="Paste job description here for better keyword matching..."></textarea>
+                </div>
+
+                <button class="btn btn-primary btn-full" id="analyzeBtn" disabled onclick="analyzeResume()">
+                    <span class="loader hidden"></span>
+                    <span>Analyze Resume</span>
+                </button>
+
+                <!-- Results Area -->
+                <div class="results-area hidden" id="resultsArea">
+                    <!-- ATS Score -->
+                    <div class="result-card ats-score-card">
+                        <h3>ATS Compatibility Score</h3>
+                        <div class="score-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" class="score-bg"></circle>
+                                <circle cx="50" cy="50" r="45" class="score-fill" id="scoreCircle"></circle>
+                            </svg>
+                            <div class="score-value" id="atsScore">0</div>
+                        </div>
+                        <div class="score-breakdown" id="scoreBreakdown"></div>
+                    </div>
+
+                    <!-- Extracted Skills -->
+                    <div class="result-card">
+                        <h3>Extracted Skills</h3>
+                        <div class="skills-container" id="skillsContainer"></div>
+                    </div>
+
+                    <!-- Keywords -->
+                    <div class="result-card">
+                        <h3>Keyword Analysis</h3>
+                        <div class="keywords-grid" id="keywordsGrid"></div>
+                    </div>
+
+                    <!-- Suggestions -->
+                    <div class="result-card">
+                        <h3>Improvement Suggestions</h3>
+                        <div class="suggestions-list" id="suggestionsList"></div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="result-actions">
+                        <button class="btn btn-primary" onclick="navigateTo('jobs')">
+                            View Job Matches
+                        </button>
+                        <button class="btn btn-secondary" onclick="navigateTo('interview')">
+                            Start Interview Prep
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Job Match Section -->
+        <section id="jobs" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Job Recommendations</h2>
+                <p class="section-subtitle">Jobs that match your skills and experience</p>
+            </div>
+            
+            <div class="jobs-container">
+                <div class="jobs-filter">
+                    <input type="text" id="jobSearchInput" placeholder="Search by role...">
+                    <button class="btn btn-primary" onclick="searchJobs()">Search</button>
+                    <button class="btn btn-secondary" onclick="getRecommendations()">Get AI Recommendations</button>
+                </div>
+                
+                <div class="jobs-list" id="jobsList">
+                    <div class="empty-state">
+                        <p>Upload your resume first to get personalized job recommendations</p>
+                        <button class="btn btn-primary" onclick="navigateTo('analyzer')">Upload Resume</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interview Section -->
+        <section id="interview" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Mock Interview</h2>
+                <p class="section-subtitle">Practice for your interviews with AI</p>
+            </div>
+            
+            <div class="interview-container">
+                <!-- Interview Setup -->
+                <div class="interview-setup" id="interviewSetup">
+                    <div class="setup-card">
+                        <h3>Interview Settings</h3>
+                        
+                        <div class="form-group">
+                            <label>Job Role</label>
+                            <input type="text" id="interviewRole" placeholder="e.g., Software Engineer">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Interview Mode</label>
+                            <div class="mode-toggle">
+                                <button class="mode-btn active" data-mode="chat" onclick="setInterviewMode('chat')">
+                                    💬 Chat
+                                </button>
+                                <button class="mode-btn" data-mode="voice" onclick="setInterviewMode('voice')">
+                                    🎤 Voice
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Number of Questions</label>
+                            <select id="numQuestions">
+                                <option value="5">5 Questions (Quick)</option>
+                                <option value="10" selected>10 Questions (Standard)</option>
+                                <option value="15">15 Questions (Comprehensive)</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-primary btn-full" onclick="startInterview()" id="startInterviewBtn">
+                            Start Interview
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interview Chat -->
+                <div class="interview-chat hidden" id="interviewChat">
+                    <div class="chat-header">
+                        <div class="interviewer-info">
+                            <div class="interviewer-avatar">🤖</div>
+                            <div class="interviewer-details">
+                                <span class="interviewer-name">AI Interviewer</span>
+                                <span class="interview-progress" id="interviewProgress">Question 1 of 10</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-danger btn-small" onclick="endInterview()">End Interview</button>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages"></div>
+                    
+                    <div class="chat-input">
+                        <div class="input-container">
+                            <textarea id="userAnswer" placeholder="Type your answer here..." rows="3"></textarea>
+                            <div class="input-actions">
+                                <button class="btn btn-icon" id="voiceBtn" onclick="toggleVoiceInput()">
+                                    🎤
+                                </button>
+                                <button class="btn btn-primary" onclick="submitAnswer()">
+                                    Send
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interview Feedback -->
+                <div class="interview-feedback hidden" id="interviewFeedback">
+                    <div class="feedback-header">
+                        <h3>Interview Complete!</h3>
+                        <p>Here's your performance analysis</p>
+                    </div>
+                    
+                    <div class="feedback-content" id="feedbackContent"></div>
+                    
+                    <div class="feedback-actions">
+                        <button class="btn btn-primary" onclick="restartInterview()">New Interview</button>
+                        <button class="btn btn-secondary" onclick="navigateTo('home')">Back to Home</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/resume.js"></script>
+    <script src="js/interview.js"></script>
+</body>
+</html>
